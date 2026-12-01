@@ -55,7 +55,7 @@ export async function buildSite(project) {
   // PDFs: a project links to its own PDFs (one, or one per document) when they exist in pdfOut (built by jupiter-docs build --pdf
   // before the site). pdfs: project -> its documents that have a file.
   const pdfRel = (pr, doc) => (pr.local ? doc.file : `${pr.id}/${doc.file}`);
-  const pdfs = new Map(projects.map((pr) => [pr, pr.documents.filter((doc) => doc.nav.length && existsSync(join(root, config.pdfOut, doc.file)))]));
+  const pdfs = new Map(projects.map((pr) => [pr, pr.documents.filter((doc) => existsSync(join(root, config.pdfOut, doc.file)))]));
   for (const [pr, docs] of pdfs) for (const doc of docs) emit(out, pdfRel(pr, doc), readFileSync(join(root, config.pdfOut, doc.file)));
   // the PDF a page is in: the document that holds its section; a landing page is in every document, so it has a link only when there is one
   const pdfOf = (page) => { const docs = pdfs.get(page.project) ?? []; return docs.find((d) => d.nav.some((s) => s.pages.includes(page))) ?? (page === page.project.index && page.project.documents.length === 1 ? docs[0] : null); };
@@ -64,7 +64,7 @@ export async function buildSite(project) {
   const spot = (ref, cls = "") => { const s = graphicSvg(ref, root); return s ? `<span class="${cls}">${s}</span>` : ""; };
 
   function layout({ page, title, desc, main, toc = [], wide = false, url, rootRel }) {
-    const a = (k) => url(assets[k]); const home = url("");
+    const a = (k) => url(assets[k]); const home = url(""); const logoTo = config.mainUrl ? config.mainUrl.replace(/\/$/, "") : home;
     // the top bar names the project of the page: its PDF (not on the home page) and its repository
     const here = page?.project ?? hub; const repo = here.local ? config.repo : here.url; const docHere = page && page.id !== "index" ? pdfOf(page) : null;
     const topLinks = `${docHere ? `<a class="jp-btn jp-btn--ghost jp-btn--sm" href="${esc(url(pdfRel(here, docHere)))}"${docHere.id ? ` title="${esc(docHere.title)}"` : ""}>PDF</a>` : ""}${repo ? `<a class="jp-btn jp-btn--ghost jp-btn--sm" href="${esc(repo)}" rel="noopener">Source</a>` : ""}`;
@@ -99,7 +99,7 @@ ${preload.map((f) => `<link rel="preload" href="${url(f)}" as="font" type="font/
 <form class="dx-search" role="search" onsubmit="return false"><input type="search" aria-label="Search the docs" placeholder="Search" autocomplete="off"><kbd aria-hidden="true">/</kbd><div class="dx-results" role="region" aria-label="Search results" aria-live="polite" hidden></div></form>
 <button class="jp-btn jp-btn--ghost jp-btn--sm" type="button" data-theme-toggle>Auto</button>
 ${topLinks}
-${logo ? `<a class="dx-logo dx-top__logo" href="${home}" aria-label="${esc(config.project)}: home"><img class="dx-logo__light" src="${a("logo-light.svg")}" alt=""><img class="dx-logo__dark" src="${a("logo-dark.svg")}" alt=""></a>` : ""}
+${logo ? `<a class="dx-logo dx-top__logo" href="${esc(logoTo)}" aria-label="${esc(config.project)}: home"><img class="dx-logo__light" src="${a("logo-light.svg")}" alt=""><img class="dx-logo__dark" src="${a("logo-dark.svg")}" alt=""></a>` : ""}
 </div></header>
 <div class="jp-container dx-shell${wide ? " dx-shell--wide" : ""}">
 ${wide ? "" : `<details class="dx-nav" open><summary>Menu</summary><nav class="dx-nav__body" aria-label="Documentation">\n${navHtml}\n</nav></details>`}

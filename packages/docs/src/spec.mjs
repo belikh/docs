@@ -53,6 +53,7 @@ export const CONFIG_KEYS = {
   repo: "string: repository URL, used for edit links and the header link",
   repoBranch: "string, default main",
   siteUrl: "string: public URL (https://docs.example.org), needed for the sitemap",
+  mainUrl: "string: the main site the jupiter.au logo links to, for example https://jupiter.au; defaults to the docs site root",
   base: "string, default /: the path the site is served from",
   src: "string, default docs-src",
   mdOut: "string, default docs",

@@ -71,7 +71,26 @@ A folder in `docs-src` is a section. These five folder names have a fixed title,
 | `concepts` | Concepts | How the project works and why it is built this way. |
 | `develop` | Develop | Build, test and release the project. |
 
-Any other folder becomes a section named after the folder. A project that needs its own titles or order lists `sections` in its `docs.config.json`; declared sections come first.
+Any other folder becomes a section named after the folder. A project that needs its own titles or order lists `sections` in its `docs.config.json`; declared sections come first:
+
+**docs.config.json of the project**
+
+```json
+{
+  "project": "Aquila",
+  "id": "aquila",
+  "description": "A fleet manager for NixOS hosts.",
+  "sections": [
+    { "id": "start", "title": "Start", "summary": "Install Aquila and run it for the first time." },
+    { "id": "guides", "title": "Guides", "summary": "Common tasks, as numbered steps." },
+    { "id": "reference", "title": "Reference", "summary": "Every command, option and file format." },
+    { "id": "concepts", "title": "Concepts", "summary": "How Aquila works and why." },
+    { "id": "develop", "title": "Develop", "summary": "Build, test and release Aquila." }
+  ]
+}
+```
+
+Sections drive the project's navigation on its landing page and its per-project PDF. A project without sections (no folder of pages and no `sections` in its config) has no section navigation and no PDF link.
 
 ## Several PDFs
 
