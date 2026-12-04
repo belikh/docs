@@ -119,9 +119,12 @@ The voice is the same as the documentation's. Read `VOICE.md` in the `jupiter-do
 
 - Say what the thing does, then how to use it. Put the install and run commands near the top.
 - Use plain words and short sentences, one idea each. Prefer concrete nouns and numbers to adjectives.
+- Write in connected paragraphs and reserve bullet lists for real enumerations (hosts, backends, specs, steps), rather than walls of bold-lead fragments.
+- For solo project write-ups and personal pages, write in first person ("I") instead of detached passive voice or third-person biography (keep third person for meta descriptions and JSON-LD only).
+- State concrete verified behaviour and inline caveats (real hardware vs emulator, uncalibrated values, unbuilt parts) instead of internal milestone codes or theatrical disclaimers.
 - Do not describe the README, the layout or the project's philosophy: no `this document`, `this repo aims to`, `welcome to`.
-- No slogans or taglines, no `X, not Y`, no `not just X, but Y`, no lists of three adjectives.
-- No filler openers or closers (`in summary`, `note that`, `it's worth mentioning`), no emoji, no exclamation marks, no em dash.
+- No slogans or taglines, no `X, not Y`, no `not just X, but Y`, no lists of three adjectives, no pet filler phrases (`share a shape`, `a trap of its own`, `works until it does not`, `costs very little`).
+- No filler openers or closers (`in summary`, `note that`, `it's worth mentioning`), no emoji, no exclamation marks, no em dash. Stop when the technical point ends; never add a moralizing closing sentence.
 - Do not comment on your own work (`a calmer layout`, `now more robust`). Say what changed in the commit message.
 - Headings are nouns or short verb phrases: "Install", "Configuration", "Change a token".
 - Keep the README current. When a command or path changes, change the README in the same commit. Delete sections that stopped being true.

@@ -162,10 +162,11 @@ Graphics come only from `@belikh/jupiter-graphics`: no emoji, no other icon sets
 Read `VOICE.md` (beside this file) before you write any prose. It is the voice of every jupiter.au project, shared with the `github-readme` skill. In short:
 
 - Answer first: the first sentence says what the thing is or what the reader gets.
-- One idea per sentence, most under 25 words. Say "you", use the present tense, write steps as commands.
-- State facts a reader can check: numbers, names, defaults, paths, exact error text. Delete a sentence that has none.
-- Leave out praise words, sincerity words, signposting, contrast for effect, the em dash, emoji and exclamation marks. `VOICE.md` lists them with what to write in their place.
-- The page does not describe itself, and it stops when the content ends.
+- One idea per sentence, most under 25 words. Say "you" in guides and reference, use the present tense, and write steps as commands. Use first person ("I") for personal sites, bench notes and solo write-ups (keep third person for `<meta name="description">` and JSON-LD only).
+- Write connected paragraphs instead of bold-lead fragment walls. Reserve bullet lists for real enumerations (hosts, backends, specs, steps).
+- State facts a reader can check: numbers, names, defaults, paths, exact error text and verified behaviour instead of internal milestone codes. State caveats inline (real hardware vs emulator, uncalibrated values, unbuilt parts). Delete a sentence that has no checkable fact.
+- Leave out praise words, sincerity words, signposting, contrast for effect, pet filler phrases, the em dash, emoji and exclamation marks. `VOICE.md` lists them with what to write in their place.
+- The page does not describe itself, and it stops when the technical point ends. Never tack a closing aphorism onto the last paragraph.
 
 `jupiter-docs check` enforces this on every page: a listed word or phrase is an error, a long sentence is a warning. Fix the sentence, and do not swap the word for a synonym. Headings are nouns or short verb phrases. When a command, path or option changes, change the page in the same commit.
 

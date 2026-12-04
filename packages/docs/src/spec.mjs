@@ -136,6 +136,10 @@ export const VOICE = {
     ["prior to", "prior to|subsequent to", "write before or after"],
     ["easily", "easily|quickly and easily", "say how many steps or how long"],
     ["X, not Y", "[a-z]+, not (a|an|just|merely) [a-z]+", "describe what it is; compare only two real options"],
+    ["share a shape", "shares? a shape|same shape of( problem)?", "state the concrete similarity"],
+    ["a trap of its own", "a trap of its own", "name the failure mode"],
+    ["works until it does not", "works until it (does not|doesn['’]t)", "say what breaks it"],
+    ["costs very little", "costs very little", "give the measured cost or leave it out"],
   ],
   /** A sentence with more words than this is a warning. */
   maxSentenceWords: 35,

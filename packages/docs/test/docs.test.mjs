@@ -176,7 +176,7 @@ test("config: sources and discover are validated", () => {
 test("voice: marketing words, filler, em dash and emoji are errors; long sentences and soft patterns are warnings", () => {
   const levels = (t) => checkVoice(t).map((v) => v.level).join(",");
   for (const bad of ["A powerful, robust tool.", "It integrates seamlessly.", "It's worth noting that it runs.", "This guide explains the setup.", "Not just a tool, but a platform.", "It runs \u2014 fast.", "Done \u2705", "In conclusion, it works.", "Simply run it.", "We leverage the cache."]) assert.ok(levels(bad).includes("error"), bad);
-  for (const soft of ["Note that it restarts.", "Run it in order to build.", "It works!", "A grammar, not a costume.", "Fast. Simple. Yours.", `${"word ".repeat(36)}end.`]) assert.equal(levels(soft), "warning", soft);
+  for (const soft of ["Note that it restarts.", "Run it in order to build.", "It works!", "A grammar, not a costume.", "Fast. Simple. Yours.", "Both queues share a shape.", "Each path has a trap of its own.", "The cache works until it does not.", "Logging costs very little.", `${"word ".repeat(36)}end.`]) assert.equal(levels(soft), "warning", soft);
   for (const fine of ["Run `npm test`. It prints 16 passing tests.", "The importer skips private repositories.", "An underscore joins the two words.", "Copyright \u00a9 2026.", "Set the port to 8080, not 80."]) assert.equal(levels(fine), "", fine);
 });
 test("voice: code, inline code and quotes are not checked; a page with a listed word fails the check, an imported one warns", async () => {
