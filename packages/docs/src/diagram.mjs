@@ -121,12 +121,51 @@ export function inlineDiagram(source, name) {
   return s;
 }
 
+/** Convert CSS Color 4 oklch(...) or space-separated rgb(... / a) into SVG-safe #rrggbb / rgba(...) for baked SVGs and rsvg-convert. */
+function svgColour(value) {
+  const s = String(value).trim();
+  const oklch = /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?(?:\s*\/\s*([\d.]+)(%?))?\s*\)$/i.exec(s);
+  if (oklch) {
+    const L = oklch[2] ? +oklch[1] / 100 : +oklch[1];
+    const C = +oklch[3];
+    const h = (+oklch[4] * Math.PI) / 180;
+    const a = C * Math.cos(h);
+    const b = C * Math.sin(h);
+    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+    const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+    const l = l_ * l_ * l_;
+    const m = m_ * m_ * m_;
+    const sc = s_ * s_ * s_;
+    const toByte = (lin) => {
+      const cl = Math.max(0, Math.min(1, lin));
+      const gam = cl <= 0.0031308 ? 12.92 * cl : 1.055 * Math.pow(cl, 1 / 2.4) - 0.055;
+      return Math.round(gam * 255);
+    };
+    const r = toByte(+4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * sc);
+    const g = toByte(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * sc);
+    const bl = toByte(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * sc);
+    if (oklch[5] !== undefined) {
+      const alpha = oklch[6] ? +oklch[5] / 100 : +oklch[5];
+      return `rgba(${r}, ${g}, ${bl}, ${alpha})`;
+    }
+    return `#${[r, g, bl].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+  }
+  const rgb = /^rgb\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\/\s*([\d.]+)(%?)\s*\)$/i.exec(s);
+  if (rgb) {
+    const alpha = rgb[5] ? +rgb[4] / 100 : +rgb[4];
+    return `rgba(${rgb[1]}, ${rgb[2]}, ${rgb[3]}, ${alpha})`;
+  }
+  return s;
+}
+
 /** The design system's colours, { light: { text, accent, ... }, dark: {...} }, read from the tokens package. */
 export function tokenColours(root) {
   const f = resolveFile("@belikh/jupiter-tokens/tokens.json", root);
   const c = JSON.parse(readFileSync(f, "utf8")).color;
   if (!c?.light || !c?.dark) throw new Error(`${f}: no light and dark colours`);
-  return c;
+  const mapScheme = (scheme) => Object.fromEntries(Object.entries(scheme).map(([k, v]) => [k, svgColour(v)]));
+  return { light: mapScheme(c.light), dark: mapScheme(c.dark) };
 }
 
 /**
