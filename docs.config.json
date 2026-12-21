@@ -24,6 +24,7 @@
   },
   "sources": [
     { "repo": "belikh/OpenUltraCode" },
+    { "repo": "belikh/esp32-open-mac" },
     {
       "repo": "belikh/design",
       "ref": "latest",
